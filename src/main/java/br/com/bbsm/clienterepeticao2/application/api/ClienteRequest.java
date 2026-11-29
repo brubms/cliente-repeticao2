@@ -1,0 +1,39 @@
+package br.com.bbsm.clienterepeticao2.application.api;
+
+import br.com.bbsm.clienterepeticao2.domain.Sexo;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import org.hibernate.validator.constraints.br.CPF;
+
+import java.time.LocalDate;
+
+
+@Getter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+public class ClienteRequest {
+
+
+    private String nomeCompleto;
+    @CPF
+    private String cpf;
+    @NotNull
+    @NotBlank
+    private String email;
+    @Size(min = 10, max = 13)
+    private String telefone;
+    private String celular;
+    private Sexo sexo;
+    @NotNull
+    private LocalDate dataNascimento;
+
+
+}
