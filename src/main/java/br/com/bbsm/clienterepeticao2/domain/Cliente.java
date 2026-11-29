@@ -1,6 +1,7 @@
 package br.com.bbsm.clienterepeticao2.domain;
 
 
+import br.com.bbsm.clienterepeticao2.application.api.ClienteRequest;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -43,15 +44,25 @@ public class Cliente {
     @NotNull
     @Size(min = 10, max = 13)
     private String celular;
-    private Sexo sexo;
+
+    @NotNull
     @Enumerated(EnumType.STRING)
+    private Sexo sexo;
+
+    @NotNull
     private LocalDate dataNascimento;
     private LocalDateTime dataHoraCadastro;
     private LocalDateTime dataHoraAtualizacao;
     private boolean ativo = true;
 
-
-    public Cliente(){
+    public Cliente(ClienteRequest clienteRequest){
+        this.nomeCompleto = clienteRequest.getNomeCompleto();
+        this.cpf = clienteRequest.getCpf();
+        this.email = clienteRequest.getEmail();
+        this.telefone = clienteRequest.getTelefone();
+        this.celular = clienteRequest.getCelular();
+        this.dataNascimento = clienteRequest.getDataNascimento();
+        this.sexo = clienteRequest.getSexo();
 
     }
 
