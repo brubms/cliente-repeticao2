@@ -1,0 +1,25 @@
+package br.com.bbsm.clienterepeticao2.application.service;
+
+import br.com.bbsm.clienterepeticao2.application.api.ClienteRequest;
+import br.com.bbsm.clienterepeticao2.application.api.ClienteResponse;
+import br.com.bbsm.clienterepeticao2.application.repository.ClienteRepository;
+import br.com.bbsm.clienterepeticao2.domain.Cliente;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+@Log4j2
+public class ClienteApplicationService implements ClienteService {
+
+
+    private final ClienteRepository clienteRepository;
+
+    public ClienteResponse cadastraNovoCliente(ClienteRequest clienteRequest) {
+        log.info("[inicia] ClienteApplicationService - cadastraNovoCliente ");
+        Cliente cliente = clienteRepository.salva(new Cliente(clienteRequest));
+        log.info("[finaliza] ClienteApplicationService - cadastraNovoCliente ");
+        return ClienteResponse.builder().idCliente(cliente.getIdCliente()).build();
+    }
+}
