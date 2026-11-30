@@ -63,6 +63,7 @@ public class Cliente {
         this.celular = clienteRequest.getCelular();
         this.dataNascimento = clienteRequest.getDataNascimento();
         this.sexo = clienteRequest.getSexo();
+        this.dataHoraCadastro = LocalDateTime.now();
 
     }
 
